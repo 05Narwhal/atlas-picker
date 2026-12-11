@@ -38,7 +38,7 @@ let folder = atlas_picker::Dialog::folder().pick()?;
 
 ## Features
 
-- `native-fallback` (default): the system dialog, through [`rfd`](https://crates.io/crates/rfd), when Disk Atlas cannot answer. Without it, `pick()` returns `Error::NotInstalled` or `Error::Disabled` instead. On macOS the system dialog must be shown from the main thread: `pick_async()` returns `Error::MainThreadOnly` there when it would need the fallback (Disk Atlas's own picker works from any thread).
+- `native-fallback` (default): the system dialog, through [`rfd`](https://crates.io/crates/rfd), when Disk Atlas cannot answer. Without it, `pick()` returns `Error::NotInstalled` or `Error::Disabled` instead. On macOS the system dialog must be shown from the main thread: `pick_async()` returns `Error::MainThreadOnly` there when it would need the fallback (Disk Atlas's own picker works from any thread). On Linux the system dialog comes through the xdg desktop portal; on a system with no portal running, rfd shows nothing and the pick reads as a cancel (`Ok(None)`).
 
 ## From a Tauri command
 
