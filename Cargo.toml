@@ -1,0 +1,59 @@
+[package]
+name = "atlas-picker"
+version = "26.1.0-a"
+edition = "2024"
+rust-version = "1.88"
+license = "GPL-3.0-or-later"
+description = "Show Disk Atlas as your app's open, save and folder dialog on Windows, macOS and Linux, with the system dialog as the fallback."
+repository = "https://github.com/05Narwhal/atlas-picker"
+documentation = "https://disk-atlas.julianloy.com/docs"
+readme = "README.md"
+keywords = ["file-dialog", "file-picker", "disk-atlas", "tauri", "gui"]
+categories = ["gui", "os"]
+authors = ["Julian A. Loy"]
+
+[features]
+default = ["native-fallback"]
+# The system's own dialog when Disk Atlas is missing, too old or turned off for other apps.
+native-fallback = ["dep:rfd"]
+
+[dependencies]
+# The caller's window, for `Dialog::parent`. MIT/Apache-2.0/Zlib; the version rfd and Tauri use.
+raw-window-handle = "0.6"
+# The answer on standard output is one JSON object. MIT/Apache-2.0.
+serde_json = "1"
+# The system dialog for the fallback (feature `native-fallback`). MIT; release 2026. Its default
+# features on Linux are the xdg portal through pollster: no async runtime is pulled in.
+rfd = { version = "0.17", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+# Finding Disk Atlas through its installer's registry entries. MIT; the version Disk Atlas's
+# installer writes them with.
+winreg = "0.56"
+
+[target.'cfg(windows)'.dev-dependencies]
+# The example's window (the caller the picker opens over). MIT/Apache-2.0.
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[[test]]
+# Its own `main`: the test binary also plays the fake `disk-atlas`.
+name = "contract"
+harness = false
+
+[lints.rust]
+unsafe_code = "deny"
+unused_must_use = "deny"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+undocumented_unsafe_blocks = "deny"
