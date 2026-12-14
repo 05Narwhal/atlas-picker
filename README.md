@@ -2,6 +2,8 @@
 
 Show [Disk Atlas](https://disk-atlas.julianloy.com/docs) as your app's Open, Save and folder dialog, on Windows, macOS and Linux. When Disk Atlas is not installed, is too old, or the user turned it off for other apps in its Settings, the system's own dialog is shown instead.
 
+## Quick start
+
 ```rust,no_run
 # fn main() -> Result<(), atlas_picker::Error> {
 let photos = atlas_picker::Dialog::open_files()
