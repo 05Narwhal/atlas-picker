@@ -67,13 +67,13 @@ An `async` Tauri command runs off the main thread, which is what `pick_async` wa
 
 `cargo run --example pick -- open-files` opens a small window and shows the picker over it (`open`, `open-files`, `save` or `folder`).
 
-Licence: GPL-3.0-or-later.
+Licence: MIT OR Apache-2.0.
 
 ## Install
 
 ```toml
 [dependencies]
-atlas-picker = "26.1.0-a"
+atlas-picker = "26.1.1-a"
 ```
 
 Versions follow `26.MAJOR.MINOR-STAGE`: the year, the major and minor version, and a stage letter (`a` alpha, `b` beta, `s` stable). Cargo treats a stage suffix as a pre-release, so name the version exactly as above.

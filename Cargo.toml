@@ -1,9 +1,9 @@
 [package]
 name = "atlas-picker"
-version = "26.1.0-a"
+version = "26.1.1-a"
 edition = "2024"
 rust-version = "1.88"
-license = "GPL-3.0-or-later"
+license = "MIT OR Apache-2.0"
 description = "Show Disk Atlas as your app's open, save and folder dialog on Windows, macOS and Linux, with the system dialog as the fallback."
 repository = "https://github.com/05Narwhal/atlas-picker"
 documentation = "https://disk-atlas.julianloy.com/docs"
